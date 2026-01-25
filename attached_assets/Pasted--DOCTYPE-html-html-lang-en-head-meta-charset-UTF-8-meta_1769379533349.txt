@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFarms India - Professional Job Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-briefcase"></i>
+                <span>JobFarms India</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#jobs" class="nav-link">Find Jobs</a>
+                <a href="#post-job" class="nav-link">Post Job</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#" class="nav-link" id="loginBtn">Login</a>
+                <a href="#" class="nav-link btn-primary" id="registerBtn">Register</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Find Your Dream Job in India</h1>
+                <p>Connect with top employers and discover thousands of job opportunities across India</p>
+                <div class="hero-search">
+                    <input type="text" id="heroSearchKeyword" placeholder="Job title, keywords, or company">
+                    <input type="text" id="heroSearchLocation" placeholder="City or location">
+                    <button onclick="searchJobs()" class="btn-search">
+                        <i class="fas fa-search"></i> Search Jobs
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3 id="totalJobs">0</h3>
+                        <p>Active Jobs</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="totalCompanies">0</h3>
+                        <p>Companies</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="totalCandidates">0</h3>
+                        <p>Job Seekers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section id="jobs" class="jobs-section">
+        <div class="container">
+            <h2 class="section-title">Latest Job Openings</h2>
+            <div class="filters">
+                <select id="categoryFilter" onchange="filterJobs()">
+                    <option value="">All Categories</option>
+                    <option value="IT">IT & Software</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Engineering">Engineering</option>
+                </select>
+                <select id="locationFilter" onchange="filterJobs()">
+                    <option value="">All Locations</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Chennai">Chennai</option>
+                </select>
+                <select id="typeFilter" onchange="filterJobs()">
+                    <option value="">All Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                </select>
+            </div>
+            <div id="jobsList" class="jobs-grid">
+                <!-- Jobs will be loaded here -->
+            </div>
+            <div class="load-more">
+                <button onclick="loadMoreJobs()" class="btn-secondary">Load More Jobs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Job Section -->
+    <section id="post-job" class="post-job-section">
+        <div class="container">
+            <h2 class="section-title">Post a Job</h2>
+            <div class="post-job-form">
+                <form id="jobPostForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title *</label>
+                            <input type="text" id="jobTitle" required placeholder="e.g. Senior Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label for="companyName">Company Name *</label>
+                            <input type="text" id="companyName" required placeholder="Your company name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobCategory">Category *</label>
+                            <select id="jobCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="IT">IT & Software</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Engineering">Engineering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobLocation">Location *</label>
+                            <input type="text" id="jobLocation" required placeholder="e.g. Mumbai, Maharashtra">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobType">Job Type *</label>
+                            <select id="jobType" required>
+                                <option value="">Select Type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Internship">Internship</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobSalary">Salary Range</label>
+                            <input type="text" id="jobSalary" placeholder="e.g. ₹5,00,000 - ₹8,00,000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDescription">Job Description *</label>
+                        <textarea id="jobDescription" rows="6" required placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobEmail">Contact Email *</label>
+                        <input type="email" id="jobEmail" required placeholder="hr@company.com">
+                    </div>
+                    <button type="submit" class="btn-primary">Post Job</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About JobFarms India</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>India's Leading Professional Job Portal</h3>
+                    <p>JobFarms India connects talented professionals with leading companies across India. Whether you're looking for your next career move or seeking top talent for your organization, we provide the platform to make it happen.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified Employers</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Wide Range of Industries</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Easy Application Process</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time Notifications</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>JobFarms India</h4>
+                    <p>Your trusted partner in finding the perfect career opportunity in India.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#jobs">Find Jobs</a>
+                    <a href="#post-job">Post Job</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <a href="#">IT & Software</a>
+                    <a href="#">Marketing</a>
+                    <a href="#">Finance</a>
+                    <a href="#">Healthcare</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@jobfarms.in</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JobFarms India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to JobFarms</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="userType" value="jobseeker" checked> Job Seeker
+                    </label>
+                    <label>
+                        <input type="radio" name="userType" value="employer"> Employer
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register on JobFarms</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Register as:</label>
+                    <label>
+                        <input type="radio" name="regUserType" value="jobseeker" checked> Job Seeker
+                    </label>
+                    <label>
+                        <input type="radio" name="regUserType" value="employer"> Employer
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

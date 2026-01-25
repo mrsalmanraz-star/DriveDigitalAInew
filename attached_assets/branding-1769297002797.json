@@ -1,0 +1,91 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "Inter",
+      "count": 83
+    },
+    {
+      "family": "system-ui",
+      "count": 83
+    },
+    {
+      "family": "sans-serif",
+      "count": 83
+    },
+    {
+      "family": "Space Grotesk",
+      "count": 5
+    }
+  ],
+  "colors": {
+    "primary": "#F45925",
+    "accent": "#9CA3AF",
+    "background": "#09090B",
+    "textPrimary": "#09090B",
+    "link": "#9CA3AF"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Inter",
+      "heading": "Space Grotesk"
+    },
+    "fontStacks": {
+      "body": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "heading": [
+        "Space Grotesk",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "72px",
+      "h2": "48px",
+      "body": "20px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "4px"
+  },
+  "components": {},
+  "images": {
+    "logo": "https://www.drivedigitalai.com/assets/logo-0OFcdkrc.png",
+    "favicon": "https://storage.googleapis.com/gpt-engineer-file-uploads/4rqKG2Z2PkbNWJgCMVjcbS9D05a2/uploads/1769200578409-1000235633.png",
+    "ogImage": "https://storage.googleapis.com/gpt-engineer-file-uploads/4rqKG2Z2PkbNWJgCMVjcbS9D05a2/social-images/social-1769200542455-1000235633.png"
+  },
+  "__framework_hints": [],
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Strong indicators: header logo linking to homepage, header location, visible, top-left position, highest logo on page, src contains logo, alt exactly matches brand name \"DriveDigitalAI\", src contains brand name \"DriveDigitalAI\", reasonable size. Score: 143 (clear winner by 143 points)",
+    "confidence": 0.9
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": -1,
+      "text": "N/A",
+      "reasoning": "LLM failed"
+    },
+    "secondary": {
+      "index": -1,
+      "text": "N/A",
+      "reasoning": "LLM failed"
+    },
+    "confidence": 0
+  },
+  "confidence": {
+    "buttons": 0,
+    "colors": 0,
+    "overall": 0
+  }
+}
