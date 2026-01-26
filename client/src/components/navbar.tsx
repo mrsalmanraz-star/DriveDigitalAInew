@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { siteConfig } from "@/config/site";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,7 +30,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2" data-testid="link-home">
             <Briefcase className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl">JobFarms India</span>
+            <span className="font-bold text-xl">{siteConfig.name}</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">

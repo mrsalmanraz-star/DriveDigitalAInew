@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Briefcase, Mail, Phone } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export function Footer() {
   return (
@@ -9,10 +10,10 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Briefcase className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg">JobFarms India</span>
+              <span className="font-bold text-lg">{siteConfig.name}</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Your trusted partner in finding the perfect career opportunity in India.
+              {siteConfig.description}
             </p>
           </div>
 
@@ -57,11 +58,11 @@ export function Footer() {
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                info@jobfarms.in
+                info@example.com
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                +91 98765 43210
+                +91 XXXX XXXXX
               </div>
             </div>
           </div>
@@ -69,7 +70,7 @@ export function Footer() {
 
         <div className="border-t mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            &copy; 2025 JobFarms India. All rights reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
         </div>
       </div>

@@ -10,6 +10,7 @@ import { Footer } from "@/components/footer";
 import { JobCard } from "@/components/job-card";
 import type { Job } from "@shared/schema";
 import { Link } from "wouter";
+import { siteConfig } from "@/config/site";
 
 export default function Home() {
   const [, setLocation] = useLocation();
@@ -45,10 +46,10 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-hero-title">
-              Find Your Dream Job in India
+              {siteConfig.hero.title}
             </h1>
             <p className="text-lg text-muted-foreground mb-8">
-              Connect with top employers and discover thousands of job opportunities across India
+              {siteConfig.hero.subtitle}
             </p>
 
             {/* Search Box */}
