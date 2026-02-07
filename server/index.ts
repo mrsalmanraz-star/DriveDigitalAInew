@@ -3,6 +3,11 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 
+// --- IMPORT SOVEREIGN ENGINES ---
+import "./engines/marketing/SocialGhost";
+import "./engines/content/AutoBlog";
+import "./engines/finance/RevenueAI";
+
 const app = express();
 const httpServer = createServer(app);
 
