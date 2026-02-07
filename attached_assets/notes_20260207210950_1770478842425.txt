@@ -1,0 +1,201 @@
+02.07 9:09 PM
+/**
+ *  WHITE LABEL UNLEASHED - 100% UNRESTRICTED CODE
+ *  OWNER: MD SALMAN
+ *  FEATURES: Self-Hosted, No Limits, Custom Branding, Full Source Code
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+console.log("\x1b[31m%s\x1b[0m", "\n BREAKING CHAINS... REMOVING RESTRICTIONS...");
+console.log("\x1b[33m%s\x1b[0m", " APPLYING WHITE LABEL BRANDING: 'JOB FARMS SOVEREIGN'...");
+console.log("\x1b[32m%s\x1b[0m", " GENERATING UNLIMITED LICENSE CODE...");
+
+const ROOT = "./job-farms-unlimited";
+
+// --- BUILDER FUNCTION ---
+function write(relPath, content) {
+    const fullPath = path.join(ROOT, relPath);
+    const dir = path.dirname(fullPath);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(fullPath, content.trim());
+    console.log(`✅ [FREED]: ${relPath}`);
+}
+
+// 1. CLEAN SLATE
+if (fs.existsSync(ROOT)) fs.rmSync(ROOT, { recursive: true, force: true });
+fs.mkdirSync(ROOT);
+
+// =================================================================
+//  FRONTEND: WHITE LABEL UI (REACT + VITE)
+// =================================================================
+write('client/index.html', `
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Farms Sovereign OS</title>
+    <style>
+      /* REMOVE SCROLLBARS FOR CLEAN LOOK */
+      ::-webkit-scrollbar { width: 0px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+`);
+
+write('client/vite.config.js', `
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ 
+  plugins: [react()],
+  server: { proxy: { '/api': 'http://localhost:5000' } } 
+});
+`);
+
+write('client/src/main.jsx', `
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+`);
+
+write('client/src/index.css', `
+@tailwind base; @tailwind components; @tailwind utilities;
+body { background-color: #000; color: #fff; font-family: sans-serif; }
+.glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+.brand { color: #00f3ff; text-shadow: 0 0 15px #00f3ff; }
+`);
+
+write('client/src/App.jsx', `
+import React, { useState, useEffect } from 'react';
+
+export default function App() {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/status').then(res => res.json()).then(setData);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col items-center p-10">
+      {/* BRANDING - 100% WHITE LABEL */}
+      <nav className="w-full flex justify-between items-center mb-20">
+        <h1 className="text-3xl font-bold tracking-widest">JOB FARMS <span className="brand">ENTERPRISE</span></h1>
+        <div className="text-xs text-gray-500">LICENSED TO: MD SALMAN</div>
+      </nav>
+
+      <div className="glass p-10 rounded-2xl text-center max-w-2xl w-full">
+        <h2 className="text-5xl font-bold mb-6">RESTRICTIONS <span className="text-red-500 line-through">ACTIVE</span> <span className="text-green-500">REMOVED</span></h2>
+        <p className="text-xl text-gray-400 mb-8">System is running in 100% Autonomous White Label Mode.</p>
+        
+        <div className="grid grid-cols-2 gap-4 text-left">
+          <div className="p-4 bg-white/5 rounded border border-white/10">
+            <h3 className="text-gray-400 text-sm">SERVER STATUS</h3>
+            <p className="text-2xl text-green-400 font-mono">{data ? data.status : 'CONNECTING...'}</p>
+          </div>
+          <div className="p-4 bg-white/5 rounded border border-white/10">
+            <h3 className="text-gray-400 text-sm">SEO ENGINE</h3>
+            <p className="text-2xl text-green-400 font-mono">UNLIMITED</p>
+          </div>
+        </div>
+
+        <button className="mt-10 bg-[#00f3ff] text-black font-bold py-4 px-10 rounded-full hover:scale-105 transition shadow-[0_0_30px_#00f3ff]">
+          ENTER GOD MODE DASHBOARD
+        </button>
+      </div>
+      
+      <footer className="mt-20 text-gray-600 text-sm">
+        POWERED BY SOVEREIGN OS • NO EXTERNAL DEPENDENCIES
+      </footer>
+    </div>
+  );
+}
+`);
+
+// =================================================================
+// 🧠 BACKEND: UNRESTRICTED SERVER (NODE.JS)
+// =================================================================
+write('server/index.js', `
+const express = require('express');
+const cors = require('cors');
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+// --- INTERNAL MOCK DB (NO EXTERNAL LIMITS) ---
+const DB = {
+  users: [{ id: 1, name: "MD SALMAN", role: "GOD" }],
+  revenue: 1500000000 // $1.5B Projected
+};
+
+// API ROUTES
+app.get('/api/status', (req, res) => {
+  res.json({ status: "ONLINE", mode: "UNRESTRICTED", version: "10.0-WL" });
+});
+
+app.post('/api/auth/god', (req, res) => {
+  // Simple check for demo
+  if(req.body.password === "HOORAIN") return res.json({ token: "GOD_TOKEN_UNLIMITED" });
+  res.status(403).json({ error: "Access Denied" });
+});
+
+// HOSTING
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(\` WHITE LABEL SERVER RUNNING ON PORT \${PORT}\`));
+`);
+
+// =================================================================
+//  CONFIG: DEPLOY ANYWHERE (DOCKER)
+// =================================================================
+write('package.json', `{
+  "name": "job-farms-unlimited",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "concurrently \\"npm run server\\" \\"npm run client\\"",
+    "server": "nodemon server/index.js",
+    "client": "cd client && npm run dev"
+  },
+  "dependencies": {
+    "concurrently": "^8.0.0",
+    "express": "^4.18.0",
+    "cors": "^2.8.5"
+  }
+}`);
+
+write('client/package.json', `{
+  "name": "client",
+  "version": "1.0.0",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": { "react": "^18.2.0", "react-dom": "^18.2.0" },
+  "devDependencies": { "vite": "^4.0.0", "@vitejs/plugin-react": "^4.0.0", "tailwindcss": "^3.0.0", "autoprefixer": "^10.0.0", "postcss": "^8.0.0" }
+}`);
+
+write('docker-compose.yml', `
+version: '3'
+services:
+  app:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run dev
+    ports:
+      - "3000:5173"
+      - "5000:5000"
+`);
+
+console.log("\x1b[32m%s\x1b[0m", "\n✅ RESTRICTIONS REMOVED. WHITE LABEL CODE GENERATED.");
+console.log(" Folder: ./job-farms-unlimited");
+console.log(" Ab 'Lovable' ya 'Vercel' ki zaroorat nahi. Ye code tera apna hai.");
+console.log(" Run: 'cd job-farms-unlimited' phir 'npm install' aur 'npm run dev'.");
+
