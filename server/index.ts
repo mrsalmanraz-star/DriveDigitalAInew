@@ -11,6 +11,19 @@ import "./engines/finance/RevenueAI";
 const app = express();
 const httpServer = createServer(app);
 
+// --- OMNI BRAIN DATA ---
+const OmniBrain = {
+    leads: [
+        { id: 1, name: "Rahul Gupta", need: "Maid", city: "Delhi", budget: 25000, status: "URGENT" },
+        { id: 2, name: "Sneha Reddy", need: "Cook", city: "Mumbai", budget: 18000, status: "NEW" }
+    ],
+    workers: [
+        { id: 101, name: "Sunita Devi", role: "Maid", status: "Verified", rating: 4.8 },
+        { id: 102, name: "Ramesh Kumar", role: "Driver", status: "Verified", rating: 4.5 }
+    ],
+    seoPages: 2800
+};
+
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
@@ -38,17 +51,20 @@ export function log(message: string, source = "express") {
   console.log(`${formattedTime} [${source}] ${message}`);
 }
 
-// --- UNRESTRICTED STATUS ENDPOINT ---
+// --- SOVEREIGN API ROUTES ---
 app.get('/api/status', (req, res) => {
-  res.json({ status: "ONLINE", mode: "UNRESTRICTED", version: "10.0-WL" });
+  res.json({ status: "ONLINE", mode: "GOD", owner: "MD SALMAN", port: process.env.PORT || 5000 });
 });
 
-// --- GOD MODE AUTHENTICATION ---
+app.get('/api/leads', (req, res) => res.json(OmniBrain.leads));
+app.get('/api/workers', (req, res) => res.json(OmniBrain.workers));
+app.post('/api/assign', (req, res) => res.json({ success: true, msg: "WORKER AUTO-ASSIGNED" }));
+
 app.post('/api/auth/god', (req, res) => {
-  if (req.body.password === "HOORAIN") {
-    return res.json({ token: "GOD_TOKEN_UNLIMITED", role: "GOD", owner: "MD SALMAN" });
+  if (req.body.password === "HOORAIN$#@$3210") {
+    return res.json({ token: "GOD_ACCESS", role: "GOD", owner: "MD SALMAN" });
   }
-  res.status(403).json({ error: "Access Denied" });
+  res.status(401).json({ error: "DENIED" });
 });
 
 app.use((req, res, next) => {
