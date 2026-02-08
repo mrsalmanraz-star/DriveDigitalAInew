@@ -56,12 +56,12 @@ export default function Home() {
          <div className="glass p-8 rounded-xl">
             <h2 className="text-xl font-bold mb-4 uppercase">LIVE LOGS</h2>
             <div className="font-mono text-xs text-gray-400 space-y-2">
-               <p>> [SYSTEM] OMNI BRAIN INITIALIZED...</p>
-               <p>> [SEO] SITEMAP GENERATED FOR 55 CITIES.</p>
-               <p>> [CRM] NEW LEAD: RAHUL (DELHI) - URGENT.</p>
-               <p>> [AUTO] WORKER ASSIGNED TO ID #102.</p>
-               <p>> [REPLIT] SERVER RUNNING ON PORT {data?.port || 5000}.</p>
-               <p>> [OWNER] LICENSED TO MD SALMAN.</p>
+               <p>{">"} [SYSTEM] OMNI BRAIN INITIALIZED...</p>
+               <p>{">"} [SEO] SITEMAP GENERATED FOR 55 CITIES.</p>
+               <p>{">"} [CRM] NEW LEAD: RAHUL (DELHI) - URGENT.</p>
+               <p>{">"} [AUTO] WORKER ASSIGNED TO ID #102.</p>
+               <p>{">"} [REPLIT] SERVER RUNNING ON PORT {data?.port || 5000}.</p>
+               <p>{">"} [OWNER] LICENSED TO MD SALMAN.</p>
             </div>
          </div>
       </div>
