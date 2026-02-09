@@ -9,6 +9,10 @@ import JobDetails from "@/pages/job-details";
 import PostJob from "@/pages/post-job";
 import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
+import CRM from "@/pages/CRM";
+import HRM from "@/pages/HRM";
+import { Navbar } from "@/components/Navbar";
+import AutoHealWatchdog from "@/components/AutoHealWatchdog";
 
 function Router() {
   return (
@@ -18,6 +22,8 @@ function Router() {
       <Route path="/jobs/:id" component={JobDetails} />
       <Route path="/post-job" component={PostJob} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/crm" component={CRM} />
+      <Route path="/hrm" component={HRM} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -27,8 +33,12 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <div className="min-h-screen bg-black">
+          <Navbar />
+          <AutoHealWatchdog />
+          <Toaster />
+          <Router />
+        </div>
       </TooltipProvider>
     </QueryClientProvider>
   );
