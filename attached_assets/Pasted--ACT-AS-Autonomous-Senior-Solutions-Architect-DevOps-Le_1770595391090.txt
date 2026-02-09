@@ -1,0 +1,47 @@
+**ACT AS:** Autonomous Senior Solutions Architect & DevOps Lead.
+**MODE:** MAX_CORE_EXECUTION (No User Interruptions).
+**PROJECT:** "Job Farms Sovereign OS" - A Self-Hosted Enterprise Platform.
+**ENVIRONMENT:** Isolated Sandbox (Zero-Config Deployment).
+
+**🎯 OBJECTIVE:**
+Generate and execute a single **Bash Script (`setup.sh`)** that scaffolds, builds, and launches a production-ready application stack WITHOUT asking for clarifications.
+
+**🛠️ ARCHITECTURE SPECIFICATIONS (NON-NEGOTIABLE):**
+
+1.  **FULL-STACK ENGINE:**
+    * **Frontend:** React (Vite) + Tailwind CSS + Lucide React + Framer Motion (Glassmorphism UI).
+    * **Backend:** Node.js (Express) + Compression + Morgan (Logger).
+    * **Security:** Helmet + CORS.
+
+2.  **ADMINISTRATION (Environment Seeding):**
+    * The system MUST be accessible immediately.
+    * Programmatically create a `.env` file during setup.
+    * **Inject Credentials:** `ADMIN_EMAIL=admin@jobfarms.in` and `ADMIN_PASS=master_key_2026`.
+    * **Backend Logic:** Create a `/api/login` route that validates against these env variables and issues a session token.
+
+3.  **PROGRAMMATIC SEO MATRIX (The Omni Engine):**
+    * **Requirement:** Simulate a 2800-page architecture for stress testing.
+    * **Implementation:** Create a dynamic Express route `app.get('/hire/:city/:role')` that renders specific SEO metadata.
+    * **Sitemap:** Auto-generate `/sitemap.xml` listing 50 Cities x 50 Roles (e.g., Delhi/Driver, Mumbai/Cook).
+
+4.  **SELF-HEALING WATCHDOG:**
+    * Implement a background `setInterval` in `server/index.js`.
+    * **Logic:** Every 60 seconds, check if the Sitemap Generator is active. If active, log "SYSTEM INTEGRITY: 100%".
+
+5.  **UI/UX (The Command Center):**
+    * Build a Dashboard (`/dashboard`) protected by the Admin Login.
+    * **Visuals:** Dark Mode, Neon Blue Accents, Animated Counters for "Revenue" and "Active Pages".
+    * **Components:** Sidebar, Stats Cards, Live Logs Console.
+
+**🚀 EXECUTION PLAN (IN ONE SCRIPT):**
+Write a script that:
+1.  Wipes the current directory (`rm -rf *`).
+2.  Initializes `npm` and installs ALL dependencies (express, react, vite, tailwindcss, etc.).
+3.  Creates the directory structure (`src`, `server`, `public`).
+4.  Writes the `server/index.js` (Backend Brain).
+5.  Writes `src/App.jsx` (Frontend Logic & Routing).
+6.  Writes `src/index.css` (Tailwind Directives).
+7.  Builds the Frontend (`vite build`).
+8.  Starts the Server (`node server/index.js`).
+
+**OUTPUT:** Provide ONLY the Bash Script code block. Do not explain. EXECUTE.
