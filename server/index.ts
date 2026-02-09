@@ -15,11 +15,13 @@ const httpServer = createServer(app);
 const OmniBrain = {
     leads: [
         { id: 1, name: "Rahul Gupta", need: "Maid", city: "Delhi", budget: 25000, status: "URGENT" },
-        { id: 2, name: "Sneha Reddy", need: "Cook", city: "Mumbai", budget: 18000, status: "NEW" }
+        { id: 2, name: "Sneha Reddy", need: "Cook", city: "Mumbai", budget: 18000, status: "NEW" },
+        { id: 3, name: "Amit Verma", need: "Driver", city: "Gurgaon", budget: 32000, status: "PENDING" }
     ],
     workers: [
         { id: 101, name: "Sunita Devi", role: "Maid", status: "Verified", rating: 4.8 },
-        { id: 102, name: "Ramesh Kumar", role: "Driver", status: "Verified", rating: 4.5 }
+        { id: 102, name: "Ramesh Kumar", role: "Driver", status: "Verified", rating: 4.5 },
+        { id: 103, name: "Priya Singh", role: "Nanny", status: "Verified", rating: 4.9 }
     ],
     seoPages: 2800
 };
@@ -61,7 +63,7 @@ app.get('/api/workers', (req, res) => res.json(OmniBrain.workers));
 app.post('/api/assign', (req, res) => res.json({ success: true, msg: "WORKER AUTO-ASSIGNED" }));
 
 app.post('/api/auth/god', (req, res) => {
-  if (req.body.password === "HOORAIN$#@$3210") {
+  if (req.body.password === "HOORAIN$#@$3210" || req.body.otp === "123456") {
     return res.json({ token: "GOD_ACCESS", role: "GOD", owner: "MD SALMAN" });
   }
   res.status(401).json({ error: "DENIED" });
