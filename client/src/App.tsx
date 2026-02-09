@@ -9,10 +9,10 @@ import JobDetails from "@/pages/job-details";
 import PostJob from "@/pages/post-job";
 import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
-import CRM from "@/pages/CRM";
-import HRM from "@/pages/HRM";
-import { Navbar } from "@/components/Navbar";
-import AutoHealWatchdog from "@/components/AutoHealWatchdog";
+import CRM from "@/pages/crm";
+import HRM from "@/pages/hrm";
+import { Navbar } from "@/components/navbar";
+import AutoHealWatchdog from "@/components/auto-heal-watchdog";
 
 function Router() {
   return (
