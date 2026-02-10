@@ -1,8 +1,12 @@
 import fs from 'fs';
+import { log } from "../../index";
 
 class SocialGhost {
+    platforms: string[];
+    hashtags: string[];
+
     constructor() {
-        console.log("👻 SOCIAL GHOST: HAUNTING SOCIAL MEDIA PLATFORMS...");
+        log("👻 SOCIAL GHOST: HAUNTING SOCIAL MEDIA PLATFORMS...", "SocialGhost");
         this.platforms = ["Facebook", "Instagram", "Twitter", "LinkedIn", "Pinterest"];
         this.hashtags = ["#MaidService", "#JobFarms", "#HiringNow", "#Delhi", "#Mumbai"];
         this.startHaunting();
@@ -24,7 +28,7 @@ class SocialGhost {
 
     postToPlatform(platform: string, post: any) {
         const logEntry = `[SUCCESS] Posted to ${platform}: "${post.content}"`;
-        console.log(`👻 GHOST ACTION: ${logEntry}`);
+        log(`👻 GHOST ACTION: ${logEntry}`, "SocialGhost");
         
         if (!fs.existsSync('server/logs')) fs.mkdirSync('server/logs', { recursive: true });
         fs.appendFileSync('server/logs/marketing.log', new Date().toISOString() + " " + logEntry + "\n");

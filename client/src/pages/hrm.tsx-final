@@ -1,0 +1,55 @@
+import { motion } from "framer-motion";
+import { UserCheck, Star, Shield, Briefcase } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function HRM() {
+  const { data: workers } = useQuery({ queryKey: ["/api/workers"] });
+
+  return (
+    <div className="min-h-screen pt-24 px-8 bg-black grid-bg">
+      <div className="flex justify-between items-center mb-10">
+        <div>
+          <h1 className="text-4xl font-bold text-white tracking-tighter">WORKFORCE ENGINE</h1>
+          <p className="text-xs font-mono text-gray-500 mt-1 uppercase tracking-widest">HRM & Worker verification</p>
+        </div>
+        <Button className="bg-neon-blue text-black font-bold uppercase text-[10px] tracking-widest">Add Worker</Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {workers?.map((worker: any, i: number) => (
+          <motion.div
+            key={worker.id}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: i * 0.1 }}
+          >
+            <Card className="bg-white/5 border-white/10 hover:border-neon-blue transition-all group overflow-hidden">
+              <CardContent className="p-6">
+                <div className="flex justify-between items-start mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-neon-blue/10 flex items-center justify-center text-neon-blue">
+                    <Briefcase size={24} />
+                  </div>
+                  <div className="flex items-center gap-1 bg-green-500/10 px-2 py-1 rounded text-[10px] text-green-500 font-mono">
+                    <Shield size={10} /> VERIFIED
+                  </div>
+                </div>
+                
+                <h3 className="text-xl font-bold text-white uppercase mb-1">{worker.name}</h3>
+                <p className="text-[10px] text-gray-500 font-mono uppercase tracking-widest mb-6">{worker.role}</p>
+                
+                <div className="flex justify-between items-center border-t border-white/5 pt-4 mt-auto">
+                  <div className="flex items-center gap-1 text-yellow-500 font-bold">
+                    <Star size={14} fill="currentColor" /> {worker.rating}
+                  </div>
+                  <Button variant="outline" className="text-[10px] uppercase font-mono border-white/10 hover:bg-white/5">Details</Button>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}

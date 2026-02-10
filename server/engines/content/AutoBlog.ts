@@ -1,8 +1,9 @@
+import { log } from "../index";
 import fs from 'fs';
 
 class AutoBlog {
     constructor() {
-        console.log("📝 AUTO BLOG: WRITING NEW ARTICLES...");
+        log("📝 AUTO BLOG: WRITING NEW ARTICLES...", "AutoBlog");
         this.generateArticle();
     }
 
@@ -21,19 +22,24 @@ class AutoBlog {
             const htmlContent = `
                 <html>
                     <head><title>${topic} | Job Farms Blog</title></head>
-                    <body>
+                    <body style="background:#000; color:#fff; font-family:sans-serif; padding:50px;">
                         <h1>${topic}</h1>
                         <p>Finding the right service is hard. But with Job Farms Sovereign OS, it's automated...</p>
-                        <a href="/book">Hire Now</a>
+                        <a href="/" style="color:#00f3ff;">Hire Now</a>
                     </body>
                 </html>
             `;
 
-            if (!fs.existsSync('client/public/blog')) fs.mkdirSync('client/public/blog', { recursive: true });
-            fs.writeFileSync(`client/public/blog/${slug}.html`, htmlContent);
-            console.log(`📝 BLOG PUBLISHED: ${slug}.html`);
+            try {
+                if (!fs.existsSync('client/public/blog')) fs.mkdirSync('client/public/blog', { recursive: true });
+                fs.writeFileSync(`client/public/blog/${slug}.html`, htmlContent);
+                log(`📝 BLOG PUBLISHED: ${slug}.html`, "AutoBlog");
+            } catch (e) {
+                log(`AutoBlog Error: ${e}`, "AutoBlog");
+            }
         }, 10000);
     }
 }
 
-export default new AutoBlog();
+const autoBlog = new AutoBlog();
+export default autoBlog;
