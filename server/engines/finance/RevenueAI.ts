@@ -1,8 +1,10 @@
+import { log } from "../index";
+
 class RevenueAI {
     private currentRevenue: number = 0;
 
     constructor() {
-        console.log("💰 REVENUE AI: OPTIMIZING FOR $100B TARGET...");
+        log("💰 REVENUE AI: OPTIMIZING FOR $100B TARGET...", "RevenueAI");
         this.track();
     }
 
@@ -12,12 +14,17 @@ class RevenueAI {
             this.currentRevenue += newSale;
             
             if(newSale < 10000) {
-                console.log("⚠️ REVENUE DIP DETECTED -> TRIGGERING SOCIAL GHOST...");
+                log("⚠️ REVENUE DIP DETECTED -> TRIGGERING SOCIAL GHOST...", "RevenueAI");
             }
             
-            console.log(`💸 TOTAL REVENUE PROJECTED: ₹${this.currentRevenue}`);
+            log(`💸 TOTAL REVENUE PROJECTED: ₹${this.currentRevenue}`, "RevenueAI");
         }, 5000);
+    }
+
+    getRevenue() {
+        return this.currentRevenue;
     }
 }
 
-export default new RevenueAI();
+const revenueAI = new RevenueAI();
+export default revenueAI;
