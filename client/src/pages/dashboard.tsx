@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
-import { Globe, DollarSign, Users, Activity, Cpu, Server } from "lucide-react";
+import { Globe, DollarSign, Users, Activity, Cpu } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Dashboard() {
-  const { data: status } = useQuery({ queryKey: ["/api/status"] });
-  const { data: leads } = useQuery({ queryKey: ["/api/leads"] });
-  const { data: workers } = useQuery({ queryKey: ["/api/workers"] });
-  const { data: orchestrator } = useQuery({ queryKey: ["/api/orchestrator"] });
+  const { data: status } = useQuery<any>({ queryKey: ["/api/status"] });
+  const { data: leads } = useQuery<any[]>({ queryKey: ["/api/leads"] });
+  const { data: workers } = useQuery<any[]>({ queryKey: ["/api/workers"] });
+  const { data: orchestrator } = useQuery<any>({ queryKey: ["/api/orchestrator"] });
 
   const stats = [
     { icon: Globe, label: "SEO PAGES", val: "2,800+", color: "text-neon-blue" },
