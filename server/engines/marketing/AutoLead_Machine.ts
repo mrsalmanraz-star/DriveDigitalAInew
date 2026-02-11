@@ -1,4 +1,4 @@
-import { log } from "../index";
+import { log } from "../../index";
 
 /**
  * AUTO LEAD MACHINE: The Revenue Catalyst
