@@ -8,6 +8,11 @@ import { storage } from "./storage";
 import "./engines/marketing/SocialGhost";
 import "./engines/content/AutoBlog";
 import "./engines/finance/RevenueAI";
+import "./engines/marketing/AutoLead_Machine";
+import { orchestrator } from "./engines/Orchestrator";
+import { sovereignPay } from "./engines/SovereignPay";
+import { seoNexus } from "./engines/SovereignSEO_90L";
+import { neuralWarden } from "./engines/Neural_Warden";
 
 const app = express();
 const httpServer = createServer(app);
@@ -53,6 +58,8 @@ app.get('/api/workers', async (req, res) => {
 });
 
 app.post('/api/assign', (req, res) => res.json({ success: true, msg: "WORKER AUTO-ASSIGNED" }));
+
+app.get('/api/orchestrator', (req, res) => res.json(orchestrator.getSystemStatus()));
 
 app.post('/api/auth/god', (req, res) => {
   if (req.body.password === "HOORAIN$#@$3210" || req.body.otp === "123456") {
