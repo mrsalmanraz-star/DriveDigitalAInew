@@ -1,0 +1,148 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "Inter",
+      "role": "body"
+    },
+    {
+      "family": "Playfair Display",
+      "role": "heading"
+    }
+  ],
+  "colors": {
+    "primary": "#F9B81F",
+    "accent": "#F9B81F",
+    "background": "#080C16",
+    "textPrimary": "#080C16",
+    "link": "#8A94A8"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Inter",
+      "heading": "Playfair Display"
+    },
+    "fontStacks": {
+      "heading": [
+        "Playfair Display",
+        "serif"
+      ],
+      "body": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "20px",
+      "h2": "24px",
+      "body": "11px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "10px"
+  },
+  "components": {
+    "input": {
+      "background": "#080C16",
+      "textColor": "#F8F6F2",
+      "borderColor": "#151B28",
+      "borderRadius": "10px",
+      "borderRadiusCorners": {
+        "topLeft": "10px",
+        "topRight": "10px",
+        "bottomRight": "10px",
+        "bottomLeft": "10px"
+      },
+      "shadow": "none"
+    },
+    "buttonPrimary": {
+      "background": "#F9B81F",
+      "textColor": "#080C16",
+      "borderRadius": "10px",
+      "borderRadiusCorners": {
+        "topLeft": "10px",
+        "topRight": "10px",
+        "bottomRight": "10px",
+        "bottomLeft": "10px"
+      },
+      "shadow": "rgba(249, 184, 31, 0.3) 0px 4px 15px 0px, rgba(255, 255, 255, 0.2) 0px 1px 0px 0px inset"
+    },
+    "buttonSecondary": {
+      "background": "transparent",
+      "textColor": "#F8F6F2",
+      "borderColor": "#232758",
+      "borderRadius": "16px",
+      "borderRadiusCorners": {
+        "topLeft": "16px",
+        "topRight": "16px",
+        "bottomRight": "16px",
+        "bottomLeft": "16px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "https://24hoursmaidservices.in/assets/logo-24hours-Xgg0BIP4.jpg",
+    "favicon": "https://storage.googleapis.com/gpt-engineer-file-uploads/4rqKG2Z2PkbNWJgCMVjcbS9D05a2/uploads/1770471583141-24-hours-maid-services-logo.jpeg",
+    "ogImage": "https://24hoursmaidservices.in/og-image.jpg",
+    "logoHref": "File saved at: attached_assets/logoHref.html",
+    "logoAlt": "24 Hours Maid Services"
+  },
+  "__framework_hints": [],
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Selected #0 because it is visible, located in the header, and links to the homepage, matching the brand name '24 Hours Maid Services'.",
+    "confidence": 0.9,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 15,
+      "text": "View Salary Matrix",
+      "reasoning": "Button #6 'View Salary Matrix' uses the vibrant brand color #F9B81F, making it stand out as the primary call-to-action."
+    },
+    "secondary": {
+      "index": 2,
+      "text": "Private DriverProfessional drivers for your personal vehiclesLicensedCity KnowledgePunctualStarting ",
+      "reasoning": "Button #4 has a transparent background, providing a clear contrast to the primary button's vibrant color, making it suitable as a secondary option."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "professional",
+    "energy": "medium",
+    "targetAudience": "households seeking domestic staff services"
+  },
+  "designSystem": {
+    "framework": "tailwind",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": 0,
+        "selectedLogoReasoning": "Selected #0 because it is visible, located in the header, and links to the homepage, matching the brand name '24 Hours Maid Services'.",
+        "confidence": 0.9
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}
