@@ -26,7 +26,9 @@ const dirs = [
   'client/src/lib',
   'shared/models'
 ];
-dirs.forEach(dir => fs.mkdirSync(dir, { recursive: true }));
+dirs.forEach(dir => {
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+});
 
 // 3. WRITE SOURCE CODE (Core Engines, UI, Backend)
 const files = {
